@@ -1,0 +1,5 @@
+{
+  "name": "agent-flight-recorder",
+  "version": "0.1.0",
+  "description": "Records goose hook events into a local hash-chained flight recorder log and applies a simple PreToolUse policy."
+}

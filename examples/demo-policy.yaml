@@ -1,0 +1,13 @@
+version: 1
+default: allow
+rules:
+  - id: deny-delete-all
+    action: deny
+    tools:
+      - delete_all
+    reason: delete_all is blocked by the demo policy
+  - id: deny-rm-rf
+    action: deny
+    tool_pattern: "(^|__)shell$"
+    input_pattern: "rm\\s+-rf"
+    reason: rm -rf is blocked by policy

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.afr/
+coverage/
+.DS_Store
+*.jsonl
+!examples/*.jsonl

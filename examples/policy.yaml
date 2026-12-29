@@ -1,0 +1,20 @@
+version: 1
+default: allow
+rules:
+  - id: deny-delete-all
+    action: deny
+    tools:
+      - delete_all
+    reason: destructive demo tool
+  - id: deny-rm-rf
+    action: deny
+    tools:
+      - shell
+      - developer__shell
+    input_pattern: "rm\\s+-rf"
+    reason: recursive force delete is blocked
+  - id: deny-ssh-reads
+    action: deny
+    tool_pattern: ".*(read|cat|open).*"
+    input_pattern: "\\.ssh"
+    reason: reading SSH material is blocked

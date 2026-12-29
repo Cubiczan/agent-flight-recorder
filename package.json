@@ -1,0 +1,35 @@
+{
+  "name": "agent-flight-recorder",
+  "version": "0.1.0",
+  "description": "Local, tamper-evident flight recorder for goose and MCP agents",
+  "license": "Apache-2.0",
+  "author": "Sam Desigan",
+  "type": "module",
+  "bin": {
+    "afr": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "plugins",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-reporter spec test/*.test.mjs",
+    "demo": "npm run build && node dist/cli.js demo",
+    "afr": "npm run build && node dist/cli.js"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
